@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作计划</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>工作计划</h1>
+                <p class="date" id="currentDate"></p>
+            </div>
+
+            <nav class="nav">
+                <button class="nav-item active" data-view="today">
+                    <span class="icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    </span>
+                    <span>今日计划</span>
+                </button>
+                <button class="nav-item" data-view="week">
+                    <span class="icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </span>
+                    <span>本周视图</span>
+                </button>
+                <button class="nav-item" data-view="all">
+                    <span class="icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    </span>
+                    <span>所有任务</span>
+                </button>
+                <button class="nav-item" data-view="projects">
+                    <span class="icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </span>
+                    <span>项目管理</span>
+                </button>
+                <button class="nav-item" data-view="stats">
+                    <span class="icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <span>进度统计</span>
+                </button>
+            </nav>
+
+            <div class="streak-card">
+                <div class="streak-num" id="streakDays">0</div>
+                <div class="streak-label">连续打卡天数</div>
+            </div>
+
+            <button class="settings-btn" id="openHelpBtn" title="使用说明">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>使用说明</span>
+            </button>
+
+            <button class="settings-btn" id="openSettingsBtn" title="设置">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>设置</span>
+            </button>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main">
+            <!-- 今日计划 -->
+            <section class="view active" id="view-today">
+                <header class="view-header">
+                    <div>
+                        <h2 id="todayTitle">今日计划</h2>
+                        <p class="subtitle" id="todaySubtitle">稳步推进，专注当下</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-ghost" id="reportBtn" title="生成今日工作报告">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            生成日报
+                        </button>
+                        <button class="btn-primary" id="autoScheduleBtn" title="按工作时段自动排程">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            智能排程
+                        </button>
+                        <div class="progress-ring">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <circle cx="24" cy="24" r="22" class="ring-bg"/>
+                                <circle cx="24" cy="24" r="22" class="ring-fg" id="todayRing"/>
+                            </svg>
+                            <span class="progress-text" id="todayProgress">0%</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="quick-add">
+                    <input type="text" id="quickAddInput" placeholder="添加今日任务... (回车保存)">
+                    <select id="quickAddPriority">
+                        <option value="high">高优先级</option>
+                        <option value="medium" selected>中优先级</option>
+                        <option value="low">低优先级</option>
+                    </select>
+                    <input type="number" id="quickAddDuration" placeholder="预估分钟" min="5" max="480" step="5">
+                    <button id="quickAddBtn">添加</button>
+                </div>
+
+                <!-- 视图切换 -->
+                <div class="today-tabs">
+                    <button class="today-tab active" data-tab="timeline">时间线</button>
+                    <button class="today-tab" data-tab="grouped">分组</button>
+                </div>
+
+                <!-- 时间线视图 -->
+                <div class="today-pane active" id="pane-timeline">
+                    <div class="timeline" id="timeline"></div>
+                    <div class="overflow-tasks" id="overflowTasks" style="display:none;">
+                        <h3>未排入工作时间</h3>
+                        <p class="hint">这些任务超出了今日 8:00-17:00 的可用时间，可以缩短预估时长，或者改到其他天。</p>
+                        <ul class="task-list" id="listOverflow"></ul>
+                    </div>
+                </div>
+
+                <!-- 分组视图（原始） -->
+                <div class="today-pane" id="pane-grouped">
+                    <div class="task-groups">
+                        <div class="task-group">
+                            <h3>上午 <span class="count" id="countMorning">0</span></h3>
+                            <ul class="task-list" id="listMorning" data-period="morning"></ul>
+                        </div>
+                        <div class="task-group">
+                            <h3>下午 <span class="count" id="countAfternoon">0</span></h3>
+                            <ul class="task-list" id="listAfternoon" data-period="afternoon"></ul>
+                        </div>
+                        <div class="task-group">
+                            <h3>晚上 <span class="count" id="countEvening">0</span></h3>
+                            <ul class="task-list" id="listEvening" data-period="evening"></ul>
+                        </div>
+                        <div class="task-group">
+                            <h3>未分配 <span class="count" id="countUnscheduled">0</span></h3>
+                            <ul class="task-list" id="listUnscheduled" data-period="unscheduled"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="todayEmpty" style="display:none;">
+                    <div class="empty-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                    <h3>今天还没有计划</h3>
+                    <p>添加第一个任务，开始稳步推进</p>
+                </div>
+            </section>
+
+            <!-- 本周视图 -->
+            <section class="view" id="view-week">
+                <header class="view-header">
+                    <div>
+                        <h2>本周视图</h2>
+                        <p class="subtitle">规划这一周的工作节奏</p>
+                    </div>
+                    <div class="week-nav">
+                        <button id="weekPrev">‹</button>
+                        <span id="weekRange"></span>
+                        <button id="weekNext">›</button>
+                    </div>
+                </header>
+                <div class="week-grid" id="weekGrid"></div>
+            </section>
+
+            <!-- 所有任务 -->
+            <section class="view" id="view-all">
+                <header class="view-header">
+                    <div>
+                        <h2>所有任务</h2>
+                        <p class="subtitle">完整任务列表与筛选</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-ghost" id="toggleSelectModeBtn" title="进入批量选择模式">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            选择
+                        </button>
+                        <button class="btn-primary" id="openAddModal">+ 新建任务</button>
+                    </div>
+                </header>
+
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="搜索任务...">
+                    <select id="filterStatus">
+                        <option value="all">全部状态</option>
+                        <option value="pending">未完成</option>
+                        <option value="done">已完成</option>
+                    </select>
+                    <select id="filterPriority">
+                        <option value="all">全部优先级</option>
+                        <option value="high">高</option>
+                        <option value="medium">中</option>
+                        <option value="low">低</option>
+                    </select>
+                    <select id="filterProject">
+                        <option value="all">全部项目</option>
+                    </select>
+                </div>
+
+                <!-- 批量操作工具栏 -->
+                <div class="bulk-bar" id="bulkBar" style="display:none;">
+                    <label class="bulk-checkall">
+                        <input type="checkbox" id="bulkSelectAll">
+                        <span id="bulkSelectAllLabel">全选</span>
+                    </label>
+                    <span class="bulk-count" id="bulkCount">已选 0 项</span>
+                    <div class="bulk-actions">
+                        <button class="btn-ghost" id="bulkDoneBtn" disabled>标记完成</button>
+                        <button class="btn-ghost" id="bulkUndoneBtn" disabled>标记未完成</button>
+                        <button class="btn-ghost danger" id="bulkDeleteBtn" disabled>删除所选</button>
+                        <button class="btn-ghost" id="exitSelectBtn">退出</button>
+                    </div>
+                </div>
+
+                <ul class="task-list big" id="allTaskList"></ul>
+            </section>
+
+            <!-- 项目管理 -->
+            <section class="view" id="view-projects">
+                <header class="view-header">
+                    <div>
+                        <h2>项目管理</h2>
+                        <p class="subtitle">把任务归类到项目，看清整体进展</p>
+                    </div>
+                    <button class="btn-primary" id="openProjectModal">+ 新建项目</button>
+                </header>
+                <div class="project-grid" id="projectGrid"></div>
+            </section>
+
+            <!-- 进度统计 -->
+            <section class="view" id="view-stats">
+                <header class="view-header">
+                    <div>
+                        <h2>进度统计</h2>
+                        <p class="subtitle">看见自己一步步走过的路</p>
+                    </div>
+                </header>
+
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">总任务数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statDone">0</div>
+                        <div class="stat-label">已完成</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statRate">0%</div>
+                        <div class="stat-label">完成率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statTodayDone">0</div>
+                        <div class="stat-label">今日完成</div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>近 14 天完成情况</h3>
+                    <div class="bar-chart" id="barChart"></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>项目分布</h3>
+                    <div class="project-stats" id="projectStats"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 新建/编辑任务弹窗 -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="taskModalTitle">新建任务</h3>
+                <button class="modal-close" data-close="taskModal">✕</button>
+            </header>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <label>
+                    <span>任务名称</span>
+                    <input type="text" id="taskTitle" required>
+                </label>
+                <label>
+                    <span>详细描述</span>
+                    <textarea id="taskDesc" rows="3"></textarea>
+                </label>
+                <div class="form-row">
+                    <label>
+                        <span>计划日期</span>
+                        <input type="date" id="taskDate">
+                    </label>
+                    <label>
+                        <span>时段</span>
+                        <select id="taskPeriod">
+                            <option value="unscheduled">未分配</option>
+                            <option value="morning">上午</option>
+                            <option value="afternoon">下午</option>
+                            <option value="evening">晚上</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        <span>优先级</span>
+                        <select id="taskPriority">
+                            <option value="high">高</option>
+                            <option value="medium" selected>中</option>
+                            <option value="low">低</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>预估分钟</span>
+                        <input type="number" id="taskDuration" min="5" max="480" step="5" value="30">
+                    </label>
+                </div>
+                <label>
+                    <span>所属项目</span>
+                    <select id="taskProject">
+                        <option value="">无</option>
+                    </select>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" data-close="taskModal">取消</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 新建项目弹窗 -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3>新建项目</h3>
+                <button class="modal-close" data-close="projectModal">✕</button>
+            </header>
+            <form id="projectForm">
+                <label>
+                    <span>项目名称</span>
+                    <input type="text" id="projectName" required>
+                </label>
+                <label>
+                    <span>项目颜色</span>
+                    <div class="color-picker" id="colorPicker">
+                        <span data-color="#5b8def" style="background:#5b8def"></span>
+                        <span data-color="#7c5bef" style="background:#7c5bef"></span>
+                        <span data-color="#ef5b8c" style="background:#ef5b8c"></span>
+                        <span data-color="#ef8c5b" style="background:#ef8c5b"></span>
+                        <span data-color="#5befb4" style="background:#5befb4"></span>
+                        <span data-color="#efd75b" style="background:#efd75b"></span>
+                    </div>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" data-close="projectModal">取消</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 智能排程对话框 -->
+    <div class="modal" id="planModal">
+        <div class="modal-content plan-modal">
+            <header class="modal-header">
+                <h3>智能排程</h3>
+                <button class="modal-close" data-close="planModal">✕</button>
+            </header>
+            <div class="plan-body">
+                <p class="plan-intro">
+                    把今天要做的事都写下来，我会帮你拆解、提炼，然后排到 8:00-17:00。
+                </p>
+                <textarea id="planInput" rows="6" placeholder="例如：上午 10 点开产品评审会，重点是写完 Q3 季度汇报 PPT。下午集中处理一批客户邮件，再修一个紧急 bug。"></textarea>
+                <label class="plan-merge">
+                    <input type="checkbox" id="planMergeChk" checked>
+                    <span>与今日已有未完成任务合并后整体重排</span>
+                </label>
+                <div class="plan-preview" id="planPreview" style="display:none;">
+                    <div class="plan-preview-title">即将创建的任务</div>
+                    <ul class="plan-preview-list" id="planPreviewList"></ul>
+                </div>
+                <div class="plan-tips">
+                    支持识别：时间锚点（"10 点开会"）、优先级（"重点 / 紧急 / 顺便"）、时长（"半小时 / 30 分钟"）、批量（"一批 / 几封"）
+                </div>
+            </div>
+            <div class="modal-actions plan-actions">
+                <button type="button" class="btn-ghost" data-close="planModal">取消</button>
+                <button type="button" class="btn-ghost" id="planScheduleOnlyBtn" title="不输入文本，仅对已有任务排程">
+                    仅排程已有
+                </button>
+                <button type="button" class="btn-primary" id="planRunBtn">
+                    解析并排程
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 任务建议抽屉 -->
+    <aside class="task-drawer" id="taskDrawer" aria-hidden="true">
+        <div class="drawer-header">
+            <button class="drawer-close" id="drawerCloseBtn" title="关闭" aria-label="关闭">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="drawer-title-block">
+                <div class="drawer-title" id="drawerTitle">任务建议</div>
+                <div class="drawer-meta" id="drawerMeta"></div>
+            </div>
+        </div>
+        <div class="drawer-progress" id="drawerProgress" style="display:none;"></div>
+        <div class="drawer-body" id="drawerBody"></div>
+        <div class="drawer-footer" id="drawerFooter"></div>
+    </aside>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- 使用说明弹窗 -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content help-modal">
+            <header class="modal-header">
+                <h3>使用说明</h3>
+                <button class="modal-close" data-close="helpModal">✕</button>
+            </header>
+            <div class="help-body">
+
+                <section class="help-section">
+                    <h4>👋 这是什么</h4>
+                    <p>一个本地工作计划工具,帮你把一天要做的事拆解、估时、自动排程到 8:00-17:00,并提供执行建议。所有数据保存在浏览器本地,关掉网页也不会丢。</p>
+                </section>
+
+                <section class="help-section">
+                    <h4>⚡ 智能排程(核心功能)</h4>
+                    <p>点击右上角「智能排程」,在弹窗里写下今天要做的事,用自然语言:</p>
+                    <pre class="help-example">上午 10 点开产品评审会,重点是 Q4 规划。
+下午集中处理一批客户邮件。
+还要修一个紧急的登录 bug。</pre>
+                    <p>系统会自动:</p>
+                    <ul>
+                        <li>识别每件独立的事,提炼出精炼标题</li>
+                        <li>识别时间锚点("10 点"会被锁定)、优先级("紧急/重点")、批量提示("一批")</li>
+                        <li>给复杂任务自动拆子步骤(写报告 → 列大纲/收集素材/撰写/排版)</li>
+                        <li>按工作时段(8:00-17:00)排好时间线,跳过午休</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h4>💡 任务建议(右侧抽屉)</h4>
+                    <p>点击任意任务卡片,右侧滑出建议抽屉,包含:</p>
+                    <ul>
+                        <li><strong>思路建议</strong>:这件事的攻克思路</li>
+                        <li><strong>效率技巧</strong>:具体的工具、命令、方法</li>
+                        <li><strong>容易踩的坑</strong>:常见陷阱</li>
+                        <li><strong>完成标准</strong>:做完了的可验证标志</li>
+                    </ul>
+                    <p>启用 AI 后,这些建议会针对你的具体任务现写,而不是套模板。每条建议旁边的方框可勾选,当 checklist 用。</p>
+                </section>
+
+                <section class="help-section">
+                    <h4>🤖 启用 AI(强烈推荐)</h4>
+                    <p>不启用 AI 时用本地规则,够用但比较通用。启用 AI 后,智能排程和建议都会变得更聪明。</p>
+                    <p><strong>启用步骤</strong>:</p>
+                    <ol>
+                        <li>点击侧边栏「设置」按钮</li>
+                        <li>打开「启用 AI」开关</li>
+                        <li>选服务商:推荐 <strong>DeepSeek</strong>(月费几块钱)或 <strong>Kimi</strong></li>
+                        <li>去对应平台注册账号、生成 API Key:
+                            <ul>
+                                <li>DeepSeek: <code>platform.deepseek.com</code></li>
+                                <li>Kimi: <code>platform.moonshot.cn</code></li>
+                            </ul>
+                        </li>
+                        <li>把 key 粘进设置面板,点「测试连接」验证</li>
+                        <li>保存即可</li>
+                    </ol>
+                    <p class="help-note"><strong>关于隐私</strong>:API Key 只存在你浏览器的 localStorage,不会上传任何服务器。任务和项目数据也都是本地存储。</p>
+                </section>
+
+                <section class="help-section">
+                    <h4>📋 视图切换</h4>
+                    <ul>
+                        <li><strong>今日计划</strong>:今天的任务,按时间线排列。点上面 tab 可以切到分组视图</li>
+                        <li><strong>本周视图</strong>:看一周节奏,可以左右翻周</li>
+                        <li><strong>所有任务</strong>:完整列表,可搜索、筛选、批量删除(右上角「选择」按钮)</li>
+                        <li><strong>项目管理</strong>:把任务归类到项目,看整体进展</li>
+                        <li><strong>进度统计</strong>:完成率、近 14 天柱图、项目分布</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h4>📝 其他功能</h4>
+                    <ul>
+                        <li><strong>快速添加</strong>:今日计划页顶部有快速输入框,适合临时加任务</li>
+                        <li><strong>生成日报</strong>:右上角「生成日报」按钮,自动总结当日完成情况,可复制或下载</li>
+                        <li><strong>批量操作</strong>:在「所有任务」页点「选择」进入批量模式,可一键全选、删除、改完成状态</li>
+                        <li><strong>连续打卡</strong>:左下角显示连续完成任务的天数,看看自己坚持了多久</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h4>⌨️ 快捷键</h4>
+                    <ul>
+                        <li><kbd>Esc</kbd>:关闭抽屉/弹窗</li>
+                        <li><kbd>Enter</kbd>(在快速输入框):快速添加任务</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h4>💬 遇到问题怎么办</h4>
+                    <ul>
+                        <li><strong>AI 报 401</strong>:API Key 错了,重新复制粘贴</li>
+                        <li><strong>AI 报 404 模型不存在</strong>:试试服务商的其他模型(设置面板里有推荐 chip 可点)</li>
+                        <li><strong>AI 报余额不足</strong>:去服务商控制台充值,几块钱够用很久</li>
+                        <li><strong>排程不智能</strong>:启用 AI 后会显著好转。规则版只能做粗略估时</li>
+                    </ul>
+                </section>
+
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-primary" data-close="helpModal">知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content settings-modal">
+            <header class="modal-header">
+                <h3>设置</h3>
+                <button class="modal-close" data-close="settingsModal">✕</button>
+            </header>
+            <div class="settings-body">
+                <section class="settings-section">
+                    <h4>AI 设置</h4>
+                    <p class="settings-hint">配置 AI 服务后,「智能排程」和「任务建议」会用 AI 生成更智能的内容。不配置时自动使用本地规则。</p>
+
+                    <label class="settings-row">
+                        <span class="settings-label">启用 AI</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="aiEnabledChk">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </label>
+
+                    <label class="settings-row">
+                        <span class="settings-label">服务商</span>
+                        <select id="aiProvider" class="settings-input">
+                            <option value="kimi">Kimi (Moonshot)</option>
+                            <option value="deepseek">DeepSeek</option>
+                            <option value="anthropic">Anthropic Claude</option>
+                            <option value="openai">OpenAI</option>
+                            <option value="custom">自定义 (兼容 OpenAI 格式)</option>
+                        </select>
+                    </label>
+
+                    <label class="settings-row">
+                        <span class="settings-label">Base URL</span>
+                        <input type="text" id="aiBaseUrl" class="settings-input" placeholder="https://api.moonshot.cn/v1">
+                    </label>
+
+                    <label class="settings-row">
+                        <span class="settings-label">API Key</span>
+                        <input type="password" id="aiApiKey" class="settings-input" placeholder="sk-...">
+                    </label>
+
+                    <label class="settings-row">
+                        <span class="settings-label">模型 ID</span>
+                        <input type="text" id="aiModel" class="settings-input" placeholder="kimi-latest">
+                    </label>
+
+                    <div class="settings-suggestions" id="aiModelSuggestions"></div>
+
+                    <div class="settings-actions-inline">
+                        <button class="btn-ghost" id="aiTestBtn" type="button">测试连接</button>
+                        <span class="settings-status" id="aiTestStatus"></span>
+                    </div>
+
+                    <div class="settings-tip">
+                        <strong>说明</strong>:API Key 仅保存在本机浏览器,不会上传任何服务器。Anthropic Claude 需要在请求头加 anthropic-dangerous-direct-browser-access(已自动处理)。
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h4>偏好</h4>
+                    <label class="settings-row">
+                        <span class="settings-label">AI 失败时回退到规则版</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="aiFallbackChk" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </label>
+                    <label class="settings-row">
+                        <span class="settings-label">AI 建议缓存时长</span>
+                        <select id="aiCacheHours" class="settings-input">
+                            <option value="0">不缓存</option>
+                            <option value="1">1 小时</option>
+                            <option value="6">6 小时</option>
+                            <option value="24" selected>24 小时</option>
+                            <option value="168">7 天</option>
+                        </select>
+                    </label>
+                </section>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" data-close="settingsModal">取消</button>
+                <button type="button" class="btn-primary" id="saveSettingsBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日报弹窗 -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content report-modal">
+            <header class="modal-header">
+                <h3 id="reportModalTitle">工作日报</h3>
+                <button class="modal-close" data-close="reportModal">✕</button>
+            </header>
+            <div class="report-toolbar">
+                <div class="report-config-inline">
+                    <label>
+                        <span>日期</span>
+                        <input type="date" id="reportDate">
+                    </label>
+                    <label>
+                        <span>姓名</span>
+                        <input type="text" id="reportAuthor" placeholder="可不填">
+                    </label>
+                </div>
+                <div class="report-format-tabs">
+                    <button class="report-format-tab active" data-format="md">Markdown</button>
+                    <button class="report-format-tab" data-format="text">纯文本</button>
+                </div>
+            </div>
+            <div class="report-summary-bar" id="reportSummaryBar"></div>
+            <div class="report-preview-full">
+                <pre id="reportPreview"></pre>
+            </div>
+            <div class="modal-actions report-actions">
+                <button type="button" class="btn-ghost" data-close="reportModal">关闭</button>
+                <button type="button" class="btn-ghost" id="regenerateReportBtn" title="重新生成">重新生成</button>
+                <button type="button" class="btn-ghost" id="copyReportBtn">复制</button>
+                <button type="button" class="btn-primary" id="downloadReportBtn">下载</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*.bak
+*~
+_test*.html
+_chk*.html
+_syntax*.html
+_runtime*.html
+_result*.html
+_extract*.ps1
+_get*.ps1
+_run_test*.ps1
+_check*.ps1
+_check*.html
+
+# 日志
+*.log
+npm-debug.log*
+
+# 不应提交的本地数据/敏感信息
+*.local
+.env
+.env.*
